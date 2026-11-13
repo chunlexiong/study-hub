@@ -13,6 +13,10 @@
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 720; letter-spacing: -.03em; }
     .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: white; background: var(--green); font-size: 17px; }
     .top-note { color: var(--muted); font-size: 13px; }
+    .account-nav { display: flex; align-items: center; gap: 15px; color: var(--muted); font-size: 13px; }
+    .account-nav a, .account-nav button { color: var(--green); font: inherit; font-weight: 700; text-decoration: none; }
+    .account-nav button { padding: 0; border: 0; background: none; cursor: pointer; }
+    .account-nav a:hover, .account-nav button:hover { text-decoration: underline; text-underline-offset: 4px; }
     main { padding: 76px 0 70px; }
     .eyebrow { color: var(--green); font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
     h1 { margin: 13px 0 14px; font-size: clamp(42px, 7vw, 68px); line-height: 1.04; letter-spacing: -.065em; }
@@ -36,7 +40,21 @@
   <div class="page">
     <header>
       <div class="brand"><span class="brand-mark" aria-hidden="true">S</span>Study Hub</div>
-      <div class="top-note">A little progress, every day.</div>
+      {% if user.is_authenticated %}
+        <nav class="account-nav" aria-label="Account">
+          <span>Welcome, <strong>{{ user.username }}</strong></span>
+          <form method="post" action="{% url 'learning:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+          </form>
+        </nav>
+      {% else %}
+        <nav class="account-nav" aria-label="Account">
+          <span class="top-note">A little progress, every day.</span>
+          <a href="{% url 'learning:signup' %}">Sign up</a>
+          <a href="{% url 'learning:login' %}">Log in</a>
+        </nav>
+      {% endif %}
     </header>
     <main>
       <div class="eyebrow">Your place to learn</div>

@@ -89,6 +89,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
+# Where Django sends students after they sign in or sign out.
+LOGIN_URL = 'learning:login'
+LOGIN_REDIRECT_URL = 'learning:home'
+LOGOUT_REDIRECT_URL = 'learning:home'
+
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
