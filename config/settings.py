@@ -38,6 +38,11 @@ if not SECRET_KEY:
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'false' if IS_VERCEL else 'true').lower() == 'true'
 
+# OAuthlib requires HTTPS by default. Local development opts into HTTP through
+# .env.local; explicitly remove that exception in Vercel production.
+if IS_VERCEL:
+    os.environ.pop('OAUTHLIB_INSECURE_TRANSPORT', None)
+
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
 if IS_VERCEL:
     ALLOWED_HOSTS.append('.vercel.app')

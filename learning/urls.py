@@ -20,6 +20,10 @@ urlpatterns = [
     ),
     path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('science/', views.science, name='science'),
+    path('schedule/', views.schedule, name='schedule'),
+    path('schedule/google/connect/', views.google_connect, name='google_connect'),
+    path('schedule/google/callback/', views.google_callback, name='google_callback'),
+    path('schedule/google/disconnect/', views.google_disconnect, name='google_disconnect'),
     path('solar-system.html', views.solar_system, name='solar_system'),
     path(
         'assets/<path:path>',

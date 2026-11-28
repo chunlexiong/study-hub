@@ -43,6 +43,7 @@
       {% if user.is_authenticated %}
         <nav class="account-nav" aria-label="Account">
           <span>Welcome, <strong>{{ user.username }}</strong></span>
+          <a href="{% url 'learning:schedule' %}">My schedule</a>
           <form method="post" action="{% url 'learning:logout' %}">
             {% csrf_token %}
             <button type="submit">Log out</button>
